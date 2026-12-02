@@ -83,7 +83,7 @@
 
         async function fetchAQHI() {
             const url = "https://data.environment.alberta.ca/EdwServices/aqhi/odata/CommunityAqhis?$format=json";
-            const stations = ["Drayton Valley", "Edson", "Genesee", "Hinton", "Jasper", "Steeper"];
+            const stations = ["Drayton Valley", "Edson", "Genesee", "Hinton", "Jasper", "Steeper", "Wabamun"];
             try {
                 const response = await fetch(url);
                 const data = await response.json();
@@ -142,7 +142,7 @@
                 row.innerHTML = rowHTML;
                 tableBody.appendChild(row);
             } else {
-                        console.warn(`No data found for station: ${displayName}`);
+                        console.warn(`No data found for station: ${stationName}`); // stationName: displayName only exists inside the if-block; using it here threw and killed every row after a missing station
                     }
                 });
             } catch (error) {
